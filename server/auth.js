@@ -1,17 +1,11 @@
-const { randomBytes, scryptSync, timingSafeEqual } = require('node:crypto');
+const bcrypt = require('bcryptjs');
 
 function hashPassword(password) {
-  const salt = randomBytes(16).toString('hex');
-  const hash = scryptSync(password, salt, 64).toString('hex');
-  return `${salt}:${hash}`;
+  return bcrypt.hashSync(password, 10);
 }
 
 function checkPassword(password, stored) {
-  if (typeof stored !== 'string' || !stored.includes(':')) return false;
-  const [salt, expected] = stored.split(':');
-  if (!salt || !expected || !/^[a-f0-9]{128}$/i.test(expected)) return false;
-  const actual = scryptSync(password, salt, 64);
-  return timingSafeEqual(actual, Buffer.from(expected, 'hex'));
+  return typeof stored === 'string' && bcrypt.compareSync(password, stored);
 }
 
 function publicUser(user) {

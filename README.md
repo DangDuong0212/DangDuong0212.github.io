@@ -57,5 +57,5 @@ Run `npm test` for the API contract test.
 - **Express** receives requests. The session stores only the user ID; a middleware blocks protected routes.
 - **MongoDB/Mongoose** stores users, photos and embedded comments when `MONGODB_URI` is set.
 - **Upload** uses Multer to save a unique image filename and then creates a Photo record.
-- **Password** is stored as a salted scrypt hash. Login compares the supplied password to that hash.
+- **Password** is stored as a salted bcrypt hash. Login compares the supplied password to that hash.
 
