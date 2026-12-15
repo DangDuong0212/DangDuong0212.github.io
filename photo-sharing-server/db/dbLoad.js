@@ -14,7 +14,8 @@ async function dbLoad() {
     const sourceUsers = models.userListModel();
     const ids = new Map();
     for (const user of sourceUsers) {
-      const saved = await User.create({ login_name: user.first_name.toLowerCase(), password: hashPassword('123456'),
+      const saved = await User.create({ login_name: user.first_name === 'Ian' ? 'admin' : user.first_name.toLowerCase(),
+        password: hashPassword('123456'),
         first_name: user.first_name, last_name: user.last_name,
         location: user.location, description: user.description, occupation: user.occupation });
       ids.set(user._id, saved._id);

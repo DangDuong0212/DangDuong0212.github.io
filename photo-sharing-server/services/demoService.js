@@ -8,7 +8,8 @@ const validId = id => typeof id === 'string' && /^[a-f0-9]{24}$/i.test(id);
 
 function createDemoService() {
   const users = models.userListModel().map(user => ({
-    ...user, login_name: user.first_name.toLowerCase(), password: hashPassword('123456')
+    ...user, login_name: user.first_name === 'Ian' ? 'admin' : user.first_name.toLowerCase(),
+    password: hashPassword('123456')
   }));
   const photos = users.flatMap(user => models.photoOfUserModel(user._id)).map(photo => ({
     _id: photo._id, file_name: photo.file_name, date_time: photo.date_time, user_id: photo.user_id,

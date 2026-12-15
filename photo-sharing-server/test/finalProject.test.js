@@ -19,8 +19,9 @@ test('Lab 2 data and Final Project APIs work together', async () => {
   try {
     assert.equal((await request('/user/list')).response.status, 401);
     assert.equal((await request('/api/photosOfUser/57231f1a30e4351f4e9f4bd7')).response.status, 401);
-    assert.equal((await post('/admin/login', { login_name: 'ian', password: 'wrong' })).response.status, 400);
-    const login = await post('/admin/login', { login_name: 'ian', password: '123456' });
+    assert.equal((await post('/admin/login', { login_name: 'admin', password: 'wrong' })).response.status, 400);
+    assert.equal((await post('/admin/login', { login_name: 'ian', password: '123456' })).response.status, 400);
+    const login = await post('/admin/login', { login_name: 'admin', password: '123456' });
     assert.equal(login.response.status, 200);
     assert.equal(login.data.password, undefined);
     cookie = login.response.headers.get('set-cookie').split(';')[0];

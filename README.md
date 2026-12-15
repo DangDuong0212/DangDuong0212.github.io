@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-Mở cổng **3000**. Backend Express chạy ở cổng **8081**. Không cần MongoDB để thử: mặc định dùng dữ liệu Lab 2 trong bộ nhớ. Tài khoản mẫu: **ian / 123456** (hoặc ellen, peregrin, rey, april, john; cùng mật khẩu).
+Mở cổng **3000**. Backend Express chạy ở cổng **8081**. Không cần MongoDB để thử: mặc định dùng dữ liệu Lab 2 trong bộ nhớ. Tài khoản mẫu: **admin / 123456** (hoặc ellen, peregrin, rey, april, john; cùng mật khẩu). Tài khoản admin hiển thị hồ sơ Ian Malcolm trong dữ liệu Lab 2.
 
 ## Bốn phần Final Project
 

@@ -20,7 +20,7 @@
 
 ## Demo 3 phút
 
-1. Đăng nhập `ian / 123456`; chỉ ra **Hi Ian** và danh sách 6 người dùng.
+1. Đăng nhập `admin / 123456`; chỉ ra **Hi Ian** và danh sách 6 người dùng (admin là tên đăng nhập của hồ sơ Ian Malcolm).
 2. Mở ảnh của Ian; đăng một bình luận và cho thấy nó xuất hiện ngay.
 3. Bấm **Add Photo**, chọn ảnh JPG/PNG; ảnh mới hiện trong trang ảnh của Ian.
 4. Logout; danh sách user biến mất và chỉ còn form đăng nhập.
