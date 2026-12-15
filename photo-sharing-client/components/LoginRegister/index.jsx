@@ -43,11 +43,6 @@ export default function LoginRegister({ onLogin }) {
   }
 
   return <div className="auth-layout">
-    <section className="auth-intro"><p className="eyebrow">PHOTO SHARING</p>
-      <h1>Welcome to PhotoShare</h1>
-      <p>Log in to see people, photos and comments from the earlier labs.</p>
-      <p className="demo-hint">Demo account: <strong>ian</strong> / <strong>123456</strong></p>
-    </section>
     <form className="panel auth-card" onSubmit={submit}>
       <h2>{register ? 'Create an account' : 'Login'}</h2>
       {error && <p className="error" role="alert">{error}</p>}
