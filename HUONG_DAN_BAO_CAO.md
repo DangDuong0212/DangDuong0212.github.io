@@ -1,31 +1,34 @@
 # Gợi ý báo cáo PhotoShare
 
-## 1. Nói ngắn về cấu trúc
+## Nguồn bài
 
-- `client/src/main.jsx`: giao diện React, gồm đăng nhập/đăng ký, danh sách người dùng, trang cá nhân và ảnh.
-- `server/app.js`: các API Express và kiểm tra session.
-- `server/store.js`: đọc/ghi dữ liệu. Không có `MONGODB_URI` thì dùng dữ liệu mẫu; có biến này thì dùng MongoDB.
-- `server/models.js`: 2 schema Mongoose là User và Photo. Bình luận nằm trong mảng `comments` của Photo.
-- `server/auth.js`: băm và kiểm tra mật khẩu bằng bcrypt.
+- **Bài 1:** khung React có TopBar, UserList, UserDetail, UserPhotos và modelData. Một số màn hình còn là đoạn hướng dẫn mẫu.
+- **Bài 2:** frontend hoàn chỉnh hơn, Express API, MongoDB schema, ảnh mẫu và màn hình bình luận. Đây là mã nguồn chính được mở rộng cho Final Project.
+- **Final:** thêm đăng nhập, đăng ký, bình luận mới và tải ảnh; giữ các chức năng của bài 2.
 
-## 2. Giải thích bốn yêu cầu
+## Giải thích theo file
 
-1. **Đăng nhập:** gửi `login_name` và `password` tới `POST /admin/login`. Server kiểm tra mật khẩu rồi lưu ID người dùng trong session. Middleware chặn API còn lại bằng mã 401 khi chưa đăng nhập. `POST /admin/logout` xóa session.
-2. **Bình luận:** trong trang ảnh, nhập nội dung rồi gửi `POST /commentsOfPhoto/:photo_id`. Server thêm người viết, thời gian và nội dung vào ảnh. Giao diện tải lại danh sách ảnh nên bình luận hiện ngay.
-3. **Tải ảnh:** nút **Add Photo** chọn tệp. React gửi `FormData` tới `POST /photos/new`. Multer đặt tên tệp ngẫu nhiên, lưu vào `server/uploads`, sau đó tạo Photo trong dữ liệu.
-4. **Đăng ký:** điền thông tin User và xác nhận mật khẩu. React chỉ gửi khi hai mật khẩu khớp. Server kiểm tra các trường bắt buộc, tên đăng nhập trùng và lưu mật khẩu đã băm.
+| File | Việc chính |
+|---|---|
+| `photo-sharing-client/main.jsx` | Giữ user đang đăng nhập, chuyển màn hình, nút Add Photo và Logout |
+| `components/LoginRegister/index.jsx` | Form đăng nhập và đăng ký, kiểm tra hai mật khẩu khớp |
+| `components/UserPhotos/index.jsx` | Hiện ảnh/bình luận gốc và form bình luận mới |
+| `photo-sharing-server/app.js` | Session, kiểm tra 401, API login/register/comment/upload |
+| `services/demoService.js` | Dữ liệu mẫu Lab 2 cho StackBlitz |
+| `services/mongoService.js` | Ghi user, bình luận và ảnh vào MongoDB |
+| `db/userModel.js` | Thêm `login_name` và `password` vào schema gốc |
 
-## 3. Demo trước lớp
+## Demo 3 phút
 
-1. Mở link StackBlitz, đợi project khởi động; tài khoản mẫu `alice / 123456`.
-2. Cho xem trang cá nhân, danh sách ảnh, đăng một bình luận.
-3. Bấm **Add Photo**, chọn ảnh JPG/PNG, xem ảnh mới xuất hiện.
-4. Logout, thử mở lại trang ảnh để thấy màn hình đăng nhập.
-5. Tạo tài khoản mới, thử mật khẩu xác nhận sai rồi sửa đúng.
+1. Đăng nhập `ian / 123456`; chỉ ra **Hi Ian** và danh sách 6 người dùng.
+2. Mở ảnh của Ian; đăng một bình luận và cho thấy nó xuất hiện ngay.
+3. Bấm **Add Photo**, chọn ảnh JPG/PNG; ảnh mới hiện trong trang ảnh của Ian.
+4. Logout; danh sách user biến mất và chỉ còn form đăng nhập.
+5. Chọn **Register**, thử hai mật khẩu khác nhau rồi sửa đúng để tạo tài khoản.
 
-## 4. Điểm cần nói rõ
+## Lưu ý khi trả lời câu hỏi
 
-- Dữ liệu mẫu trên StackBlitz nằm trong bộ nhớ nên sẽ mất khi khởi động lại.
-- Khi cấu hình `MONGODB_URI`, người dùng, ảnh và bình luận lưu trong MongoDB. Tệp ảnh vẫn ở thư mục `server/uploads`.
-- Không đưa chuỗi kết nối MongoDB hay `SESSION_SECRET` lên GitHub.
-
+- StackBlitz dùng dữ liệu Lab 2 trong bộ nhớ nên các thay đổi mất khi khởi động lại.
+- Khi đặt `DB_URL`, các bản ghi nằm trong MongoDB; tệp ảnh tải lên vẫn nằm trên ổ đĩa server.
+- Server chỉ giữ ID user trong session. Mật khẩu lưu dưới dạng bcrypt hash, không trả về frontend.
+- `npm run seed` chỉ dùng trên database riêng vì nó thay dữ liệu mẫu.

@@ -1,61 +1,43 @@
 # PhotoShare — Final Project
 
-A small React + Express photo-sharing app with the four required features:
+Ứng dụng này được hoàn thiện từ **Lab2_PhotoSharing.zip** của bạn. Lab 2 kế thừa dữ liệu và bố cục PhotoShare của bài thực hành 1; ZIP bài 1 còn các màn hình mẫu chưa triển khai. Bản Final giữ các component `UserList`, `UserDetail`, `UserPhotos`, `UserComments`, API đọc dữ liệu, 6 người dùng, 12 ảnh và 13 bình luận gốc của Lab 2.
 
-1. Login/logout with an Express session. Protected API routes return **401** when logged out.
-2. Comments on photos. Empty comments return **400**.
-3. Photo upload. No file returns **400**. JPG, PNG, WebP and GIF up to 5 MB are accepted.
-4. Registration with password confirmation. Required fields and duplicate login names are checked.
-
-The API also includes user profiles, photo lists, user comment lists and counts from the earlier lab.
-
-## Run on StackBlitz or Codespaces
-
-Open this repository in StackBlitz or Codespaces, then run:
+## Chạy nhanh trên StackBlitz hoặc Codespaces
 
 ```bash
 npm install
 npm start
 ```
 
-Open port **3000** for the React app. The Express API runs on port **8081**. Without a MongoDB URL, the app starts with temporary sample data. You can log in as **alice** or **bob**, password **123456**. Registration, comments and uploads work in this demo session, but restart resets the data.
+Mở cổng **3000**. Backend Express chạy ở cổng **8081**. Không cần MongoDB để thử: mặc định dùng dữ liệu Lab 2 trong bộ nhớ. Tài khoản mẫu: **ian / 123456** (hoặc ellen, peregrin, rey, april, john; cùng mật khẩu).
 
-## Use MongoDB
+## Bốn phần Final Project
 
-Create `server/.env` from `server/.env.example`, or set environment variables in Codespaces:
+1. **Login/Logout:** `POST /admin/login`, `POST /admin/logout`; session lưu ID người dùng. API xem dữ liệu từ Lab 2 trả 401 khi chưa đăng nhập.
+2. **Bình luận mới:** `POST /commentsOfPhoto/:photo_id`; nội dung rỗng trả 400; giao diện tải lại bình luận ngay.
+3. **Tải ảnh:** `POST /photos/new`; chấp nhận trường file `photo` hoặc `uploadedphoto`; không có file trả 400. Nút **Add Photo** ở thanh trên.
+4. **Đăng ký:** `POST /user`; kiểm tra tên đăng nhập trùng, các trường bắt buộc và xác nhận mật khẩu ở giao diện. Mật khẩu được băm bằng bcrypt trước khi lưu.
 
-```text
-MONGODB_URI=mongodb+srv://...
-SESSION_SECRET=a-long-random-value
+Các API của Lab 2 như `/user/list`, `/user/:id`, `/photosOfUser/:id`, `/user/counts` và `/user/:id/comments` vẫn hoạt động. Đường dẫn dưới `/api` cũng được hỗ trợ để Vite proxy tới backend.
+
+## Dùng MongoDB thật
+
+Trong `photo-sharing-server`, tạo `.env` theo `.env.example` rồi đặt `DB_URL` và `SESSION_SECRET`. Sau đó chạy:
+
+```bash
+npm run seed
+npm start
 ```
 
-Then start the app with `npm start`. With `MONGODB_URI`, users, photos and comments are saved in MongoDB. Uploaded image files are saved in `server/uploads`; use a persistent disk if deploying the server long term. Do not commit `.env` or secrets.
+**Chỉ chạy `npm run seed` với database riêng dành cho bài này:** script của Lab 2 xóa dữ liệu trong các collection liên quan rồi nạp 6 người dùng, 12 ảnh và 13 bình luận mẫu. Bản Final bổ sung login/password đã băm cho các tài khoản mẫu.
 
-For a production build, run `npm run build` and `npm run server`, then open port **8081**.
+Khi có `DB_URL`, user, ảnh và bình luận được lưu trong MongoDB. File ảnh tải lên nằm ở `photo-sharing-server/uploads`; thư mục này cần ổ đĩa bền vững nếu triển khai lâu dài. Không commit `.env`.
 
-## API routes
+## Kiểm tra
 
-The routes work at both the stated assignment path and under `/api` for the Vite proxy.
+```bash
+npm test
+npm run build
+```
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/admin/login` | Login with `login_name` and `password` |
-| POST | `/admin/logout` | Logout |
-| GET | `/admin/me` | Current session user |
-| POST | `/user` | Register |
-| GET | `/user/list` | People |
-| GET | `/user/:id` | Profile |
-| GET | `/photosOfUser/:id` | Photos and comments |
-| POST | `/commentsOfPhoto/:photo_id` | Add a comment |
-| POST | `/photos/new` | Upload multipart field `photo` |
-
-Run `npm test` for the API contract test.
-
-## How to explain it in a report
-
-- **React** holds the current user and page in state. Hash links select a profile, photos or comments.
-- **Express** receives requests. The session stores only the user ID; a middleware blocks protected routes.
-- **MongoDB/Mongoose** stores users, photos and embedded comments when `MONGODB_URI` is set.
-- **Upload** uses Multer to save a unique image filename and then creates a Photo record.
-- **Password** is stored as a salted bcrypt hash. Login compares the supplied password to that hash.
-
+Xem [HUONG_DAN_BAO_CAO.md](HUONG_DAN_BAO_CAO.md) để trình bày mã nguồn ngắn gọn.
