@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import useModel from '../../lib/useModel.js';
 import fetchModel, { imageUrl } from '../../lib/fetchModelData.js';
-import ModelState from '../ModelState.jsx';
+import ModelState from '../ModelState.js';
 
 const formatDate = date => new Date(date).toLocaleString();
 export default function UserPhotos({ userId, photoId, refresh, onChanged }) {

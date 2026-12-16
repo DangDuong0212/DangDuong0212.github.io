@@ -1,7 +1,7 @@
 import React from 'react';
 import useModel from '../../lib/useModel.js';
 import { imageUrl } from '../../lib/fetchModelData.js';
-import ModelState from '../ModelState.jsx';
+import ModelState from '../ModelState.js';
 
 export default function UserComments({ userId, refresh }) {
   const state = useModel(`/user/${encodeURIComponent(userId)}/comments`, refresh);

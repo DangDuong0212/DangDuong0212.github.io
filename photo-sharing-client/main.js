@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import UserList from './components/UserList/index.jsx';
-import UserDetail from './components/UserDetail/index.jsx';
-import UserPhotos from './components/UserPhotos/index.jsx';
-import UserComments from './components/UserComments/index.jsx';
-import LoginRegister from './components/LoginRegister/index.jsx';
+import UserList from './components/UserList/index.js';
+import UserDetail from './components/UserDetail/index.js';
+import UserPhotos from './components/UserPhotos/index.js';
+import UserComments from './components/UserComments/index.js';
+import LoginRegister from './components/LoginRegister/index.js';
 import fetchModel from './lib/fetchModelData.js';
 import './style.css';
 import './final.css';

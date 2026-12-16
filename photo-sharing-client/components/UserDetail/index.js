@@ -1,6 +1,6 @@
 import React from 'react';
 import useModel from '../../lib/useModel.js';
-import ModelState from '../ModelState.jsx';
+import ModelState from '../ModelState.js';
 
 export default function UserDetail({ userId }) {
   const state = useModel(`/user/${encodeURIComponent(userId)}`);

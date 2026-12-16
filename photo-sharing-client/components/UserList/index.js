@@ -1,6 +1,6 @@
 import React from 'react';
 import useModel from '../../lib/useModel.js';
-import ModelState from '../ModelState.jsx';
+import ModelState from '../ModelState.js';
 
 export default function UserList({ selectedId, refresh }) {
   const users = useModel('/user/list', refresh);
