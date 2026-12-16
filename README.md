@@ -11,6 +11,16 @@ npm start
 
 Mở cổng **3000**. Backend Express chạy ở cổng **8081**. Không cần MongoDB để thử: mặc định dùng dữ liệu Lab 2 trong bộ nhớ. Tài khoản mẫu: **admin / 123456** (hoặc ellen, peregrin, rey, april, john; cùng mật khẩu). Tài khoản admin hiển thị hồ sơ Ian Malcolm trong dữ liệu Lab 2.
 
+## Chạy trên máy Windows khi không có Internet
+
+Máy hiện tại đã có Node.js và npm. Tải và giải nén bản **photo-sharing-offline.zip** trước buổi thi; bản này chứa sẵn thư mục `node_modules`. Mở terminal tại thư mục `photo-sharing-final-labs` vừa giải nén rồi chạy:
+
+```bash
+npm start
+```
+
+Mở `http://localhost:3000` và đăng nhập **admin / 123456**. Khi sửa React hoặc server, lưu file để xem thay đổi. Có thể chạy `npm test` và `npm run build` khi không có mạng. Dữ liệu mẫu mặc định nằm trong bộ nhớ nên sẽ trở về ban đầu khi khởi động lại server.
+
 ## Bốn phần Final Project
 
 1. **Login/Logout:** `POST /admin/login`, `POST /admin/logout`; session lưu ID người dùng. API xem dữ liệu từ Lab 2 trả 401 khi chưa đăng nhập.
@@ -40,4 +50,3 @@ npm test
 npm run build
 ```
 
-Xem [HUONG_DAN_BAO_CAO.md](HUONG_DAN_BAO_CAO.md) để trình bày mã nguồn ngắn gọn.
