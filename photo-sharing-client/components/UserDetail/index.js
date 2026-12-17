@@ -27,6 +27,12 @@ export default function UserDetail({ userId }) {
             <a className="secondary" href={`#/comments/${user._id}`}>
               View comments
             </a>
+            <a className="secondary" href={`#/posts/${user._id}`}>
+              View posts
+            </a>
+            <a className="secondary" href={`#/videos/${user._id}`}>
+              View videos
+            </a>
           </div>
         </section>
       )}

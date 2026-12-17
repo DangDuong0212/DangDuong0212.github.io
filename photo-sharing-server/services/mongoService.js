@@ -1,7 +1,9 @@
 const { createPhotoService } = require('./photoService');
 const User = require('../db/userModel');
 const Photo = require('../db/photoModel');
+const Video = require('../db/videoModel');
 const { publicUser } = require('../auth');
+const { BadRequest } = require('./photoService');
 
 function createMongoService() {
   const read = createPhotoService(User, Photo);
@@ -30,6 +32,14 @@ function createMongoService() {
     },
     async addPhoto(userId, fileName) {
       return (await Photo.create({ user_id: userId, file_name: fileName })).toObject();
+    },
+    async addVideo(userId, fileName) {
+      return (await Video.create({ user_id: userId, file_name: fileName })).toObject();
+    },
+    async videosOfUser(userId) {
+      if (!/^[a-f0-9]{24}$/i.test(userId)) throw new BadRequest('Invalid user ID.');
+      if (!(await User.exists({ _id: userId }))) throw new BadRequest('User not found.');
+      return Video.find({ user_id: userId }).sort({ date_time: -1 }).lean();
     },
   };
 }

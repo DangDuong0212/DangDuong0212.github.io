@@ -40,6 +40,27 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 },
 });
 
+const videoUpload = multer({
+  storage: multer.diskStorage({
+    destination: uploads,
+    filename: (req, file, done) =>
+      done(
+        null,
+        String(new mongoose.Types.ObjectId()) +
+          path.extname(file.originalname).toLowerCase(),
+      ),
+  }),
+  fileFilter: (req, file, done) => {
+    if (!['video/mp4', 'video/webm'].includes(file.mimetype)) {
+      return done(
+        Object.assign(new Error('Only MP4 or WebM is allowed.'), { status: 400 }),
+      );
+    }
+    done(null, true);
+  },
+  limits: { fileSize: 30 * 1024 * 1024 },
+});
+
 function createApp(service) {
   const app = express();
   app.use(
@@ -126,7 +147,11 @@ function createApp(service) {
   });
 
   api.use((req, res, next) => {
-    if (/^\/(user|photo|photosOfUser|commentsOfPhoto|photos)(\/|$)/.test(req.path))
+    if (
+      /^\/(user|photo|photosOfUser|postsOfUser|commentsOfPhoto|photos|videosOfUser|videos)(\/|$)/.test(
+        req.path,
+      )
+    )
       return requireLogin(req, res, next);
     next();
   });
@@ -135,6 +160,10 @@ function createApp(service) {
   api.get('/photosOfUser/:id', async (req, res) =>
     res.json(await service.photosOfUser(req.params.id)),
   );
+  api.get('/postsOfUser/:id', async (req, res) => {
+  const posts = await service.photosOfUser(req.params.id);
+    res.json(posts);
+  });
   api.post('/commentsOfPhoto/:photo_id', async (req, res) => {
     if (!validId(req.params.photo_id)) return bad(res, 'Invalid photo ID.');
     if (!required(req.body?.comment)) return bad(res, 'Comment cannot be empty.');
@@ -158,11 +187,19 @@ function createApp(service) {
       res.json(await service.addPhoto(req.session.userId, file.filename));
     },
   );
+  api.post('/videos/new', videoUpload.single('video'), async (req, res) => {
+    if (!req.file) return bad(res, 'Choose a video to upload.');
+    res.json(await service.addVideo(req.session.userId, req.file.filename));
+  });
+  api.get('/videosOfUser/:id', async (req, res) => {
+    res.json(await service.videosOfUser(req.params.id));
+  });
 
   app.use('/api', api);
   app.use(api);
   app.use('/images', requireLogin, express.static(path.join(__dirname, 'images')));
   app.use('/images', requireLogin, express.static(uploads));
+  app.use('/videos', requireLogin, express.static(uploads));
   const dist = path.join(__dirname, '..', 'photo-sharing-client', 'dist');
   if (fs.existsSync(dist)) {
     app.use(express.static(dist));
@@ -173,7 +210,7 @@ function createApp(service) {
     if (error instanceof multer.MulterError)
       return bad(
         res,
-        error.code === 'LIMIT_FILE_SIZE' ? 'Maximum file size is 5 MB.' : error.message,
+        error.code === 'LIMIT_FILE_SIZE' ? 'File is too large.' : error.message,
       );
     if (error.status === 400) return bad(res, error.message);
     console.error(error);

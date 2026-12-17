@@ -5,6 +5,8 @@ import UserDetail from './components/UserDetail/index.js';
 import UserPhotos from './components/UserPhotos/index.js';
 import UserComments from './components/UserComments/index.js';
 import LoginRegister from './components/LoginRegister/index.js';
+import UserPosts from './components/UserPosts/index.js';
+import UserVideos from './components/UserVideos/index.js';
 import fetchModel from './lib/fetchModelData.js';
 import './style.css';
 import './final.css';
@@ -49,6 +51,21 @@ function App() {
     }
     event.target.value = '';
   }
+  async function uploadVideo(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const body = new FormData();
+    body.append('video', file);
+    try {
+      await fetchModel('/videos/new', { method: 'POST', body });
+      setNotice('Video added successfully.');
+      setRefresh((value) => value + 1);
+      window.location.hash = `#/videos/${user._id}`;
+    } catch (err) {
+      setNotice(err.message);
+    }
+    event.target.value = '';
+  }
   if (checking) return <p className="loading">Loading PhotoShare…</p>;
   return (
     <>
@@ -67,6 +84,15 @@ function App() {
                   accept="image/jpeg,image/png,image/webp,image/gif"
                   hidden
                   onChange={upload}
+                />
+              </label>
+              <label className="primary upload-button">
+                Add Video
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm"
+                  hidden
+                  onChange={uploadVideo}
                 />
               </label>
               <button className="logout-button" onClick={logout}>
@@ -106,6 +132,10 @@ function App() {
               />
             ) : view === 'comments' && userId ? (
               <UserComments userId={userId} refresh={refresh} />
+            ) : view === 'posts' && userId ? (
+              <UserPosts userId={userId} refresh={refresh} />
+            ) : view === 'videos' && userId ? (
+              <UserVideos userId={userId} refresh={refresh} />
             ) : (
               <section className="panel welcome">
                 <p className="eyebrow">WELCOME</p>

@@ -26,6 +26,7 @@ function createDemoService() {
         user_id: c.user._id,
       })),
     }));
+  const videos = [];
 
   function requireUser(id) {
     if (!validId(id)) throw new BadRequest('Invalid user ID.');
@@ -135,6 +136,20 @@ function createDemoService() {
       };
       photos.unshift(photo);
       return photoResult(photo);
+    },
+    async addVideo(userId, fileName) {
+      const video = {
+        _id: newId(),
+        user_id: userId,
+        file_name: fileName,
+        date_time: new Date().toISOString(),
+      };
+      videos.unshift(video);
+      return video;
+    },
+    async videosOfUser(userId) {
+      requireUser(userId);
+      return videos.filter((video) => video.user_id === userId.toLowerCase());
     },
   };
 }

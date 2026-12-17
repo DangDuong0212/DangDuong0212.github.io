@@ -30,6 +30,10 @@ Mở `http://localhost:3000` và đăng nhập **admin / 123456**. Khi sửa Rea
 
 Các API của Lab 2 như `/user/list`, `/user/:id`, `/photosOfUser/:id`, `/user/counts` và `/user/:id/comments` vẫn hoạt động. Đường dẫn dưới `/api` cũng được hỗ trợ để Vite proxy tới backend.
 
+## Thêm video
+
+Nút **Add Video** ở thanh trên cho phép tải MP4 hoặc WebM (tối đa 30 MB). Nút **View videos** trong hồ sơ mở danh sách video của người dùng. API `POST /videos/new` và `GET /videosOfUser/:id` yêu cầu đăng nhập. MongoDB lưu `user_id`, `file_name`, `date_time` trong collection `videos` (`_id` do MongoDB tạo); file nằm ở `photo-sharing-server/uploads`. Ở chế độ offline không có `DB_URL`, thông tin video nằm trong bộ nhớ và sẽ mất khi khởi động lại server.
+
 ## Dùng MongoDB thật
 
 Trong `photo-sharing-server`, tạo `.env` theo `.env.example` rồi đặt `DB_URL` và `SESSION_SECRET`. Sau đó chạy:

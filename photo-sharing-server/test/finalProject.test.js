@@ -1,5 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 const { createApp } = require('../app');
 const { createDemoService } = require('../services/demoService');
 
@@ -24,6 +26,10 @@ test('Lab 2 data and Final Project APIs work together', async () => {
     assert.equal((await request('/user/list')).response.status, 401);
     assert.equal(
       (await request('/api/photosOfUser/57231f1a30e4351f4e9f4bd7')).response.status,
+      401,
+    );
+    assert.equal(
+      (await request('/api/videosOfUser/57231f1a30e4351f4e9f4bd7')).response.status,
       401,
     );
     assert.equal(
@@ -82,11 +88,34 @@ test('Lab 2 data and Final Project APIs work together', async () => {
       200,
     );
     assert.equal((await request('/photosOfUser/' + login.data._id)).data.length, 3);
+    assert.equal((await request('/videosOfUser/' + login.data._id)).data.length, 0);
+    assert.equal((await request('/api/videosOfUser/bad-id')).response.status, 400);
+    assert.equal((await request('/videos/new', { method: 'POST' })).response.status, 400);
+    const videoForm = new FormData();
+    videoForm.set('video', new Blob(['demo video'], { type: 'video/mp4' }), 'demo.mp4');
+    const videoUpload = await request('/videos/new', {
+      method: 'POST',
+      body: videoForm,
+    });
+    assert.equal(videoUpload.response.status, 200);
+    assert.equal(videoUpload.data.user_id, login.data._id);
+    assert.ok(videoUpload.data.file_name.endsWith('.mp4'));
+    const videos = await request('/api/videosOfUser/' + login.data._id);
+    assert.equal(videos.data.length, 1);
+    assert.equal(videos.data[0]._id, videoUpload.data._id);
+    assert.equal(
+      (await fetch(base + '/videos/' + videoUpload.data.file_name, {
+        headers: { Cookie: cookie },
+      })).status,
+      200,
+    );
+    await fs.unlink(path.join(__dirname, '..', 'uploads', videoUpload.data.file_name));
     assert.equal(
       (await request('/admin/logout', { method: 'POST' })).response.status,
       200,
     );
     assert.equal((await request('/user/list')).response.status, 401);
+    assert.equal((await request('/videosOfUser/' + login.data._id)).response.status, 401);
     assert.equal(
       (await request('/admin/logout', { method: 'POST' })).response.status,
       400,
