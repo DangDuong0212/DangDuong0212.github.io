@@ -1,0 +1,15 @@
+{
+  "name": "photo-sharing-final-from-labs",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["photo-sharing-client", "photo-sharing-server"],
+  "scripts": {
+    "start": "node scripts/start.js",
+    "server": "npm run start -w photo-sharing-server",
+    "client": "npm run dev -w photo-sharing-client",
+    "seed": "npm run seed -w photo-sharing-server",
+    "build": "npm run build -w photo-sharing-client",
+    "test": "npm run test -w photo-sharing-server && npm run test -w photo-sharing-client"
+  },
+  "stackblitz": { "startCommand": "npm start" }
+}

@@ -1,0 +1,5 @@
+node_modules/
+photo-sharing-client/dist/
+photo-sharing-server/uploads/
+.env
+*.log
