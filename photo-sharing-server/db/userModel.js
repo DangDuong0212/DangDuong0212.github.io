@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema({
   login_name: { type: String, required: true, unique: true, trim: true },
@@ -10,4 +10,4 @@ const userSchema = new mongoose.Schema({
   occupation: { type: String },
 });
 
-module.exports = mongoose.model.Users || mongoose.model("Users", userSchema);
+module.exports = mongoose.model.Users || mongoose.model('Users', userSchema);

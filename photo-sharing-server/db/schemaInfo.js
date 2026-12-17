@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 /**
  * Create a Mongoose Schema.
@@ -11,7 +11,7 @@ const schemaInfo = new mongoose.Schema({
 /**
  * Create a Mongoose Model.
  */
-const SchemaInfo = mongoose.model("SchemaInfo", schemaInfo);
+const SchemaInfo = mongoose.model('SchemaInfo', schemaInfo);
 
 /**
  * Make this available to our application.
